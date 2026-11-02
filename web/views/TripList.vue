@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import type { Trip } from '../../src/store/trips'
-import TripCard from './TripCard.vue'
+import TripCard from '../components/TripCard.vue'
 
 const trips = ref<Trip[]>([])
 
