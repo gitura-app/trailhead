@@ -17,6 +17,14 @@ function rad(deg: number): number {
   return (deg * Math.PI) / 180
 }
 
-export function formatKm(km: number): string {
-  return `${km.toFixed(1)} km`
+export type Unit = 'km' | 'mi'
+
+const KM_PER_MI = 1.609
+
+export function formatDistance(km: number, unit: Unit = 'km'): string {
+  const value = unit === 'mi' ? km / KM_PER_MI : km
+  return `${value.toFixed(1)} ${unit}`
 }
+
+/** @deprecated use formatDistance */
+export const formatKm = (km: number) => formatDistance(km)
