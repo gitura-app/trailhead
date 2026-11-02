@@ -1,0 +1,18 @@
+[
+  {
+    "id": "tmb",
+    "name": "Tour du Mont Blanc",
+    "stages": [
+      { "from": "Les Houches", "to": "Les Contamines", "km": 16.2 },
+      { "from": "Les Contamines", "to": "Les Chapieux", "km": 18.4 }
+    ]
+  },
+  {
+    "id": "whw",
+    "name": "West Highland Way",
+    "stages": [
+      { "from": "Milngavie", "to": "Drymen", "km": 19.3 },
+      { "from": "Drymen", "to": "Rowardennan", "km": 24.1 }
+    ]
+  }
+]
