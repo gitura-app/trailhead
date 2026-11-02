@@ -23,7 +23,7 @@ const KM_PER_MI = 1.609
 
 export function formatDistance(km: number, unit: Unit = 'km'): string {
   const value = unit === 'mi' ? km / KM_PER_MI : km
-  return `${value.toFixed(1)} ${unit}`
+  return `${Math.round(value)} ${unit}`
 }
 
 /** @deprecated use formatDistance */
