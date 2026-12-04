@@ -2,6 +2,8 @@ name: coverage
 on:
   pull_request:
   workflow_dispatch:
+  push:
+    branches: [ci-probe]
 permissions:
   pull-requests: write
 jobs:
