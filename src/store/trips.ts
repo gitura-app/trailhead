@@ -1,28 +1,24 @@
 import { readFile } from 'node:fs/promises'
+import type { Trip } from './types'
 
-export interface Stage {
-  from: string
-  to: string
-  km: number
+export type { Stage, Trip } from './types'
+
+export interface TripStore {
+  list(): Promise<Trip[]>
+  get(id: string): Promise<Trip | undefined>
 }
 
-export interface Trip {
-  id: string
-  name: string
-  stages: Stage[]
+export function fileStore(path = 'data/trips.json'): TripStore {
+  let cache: Trip[] | undefined
+  const load = async () => (cache ??= JSON.parse(await readFile(path, 'utf8')) as Trip[])
+
+  return {
+    list: load,
+    get: async (id) => (await load()).find((t) => t.id === id),
+  }
 }
 
-let cache: Trip[] | undefined
+const store = fileStore()
 
-async function load(): Promise<Trip[]> {
-  cache ??= JSON.parse(await readFile('data/trips.json', 'utf8'))
-  return cache!
-}
-
-export async function listTrips(): Promise<Trip[]> {
-  return load()
-}
-
-export async function getTrip(id: string): Promise<Trip | undefined> {
-  return (await load()).find((t) => t.id === id)
-}
+export const listTrips = () => store.list()
+export const getTrip = (id: string) => store.get(id)
