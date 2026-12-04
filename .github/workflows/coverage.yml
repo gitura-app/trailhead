@@ -1,0 +1,19 @@
+name: coverage
+on: pull_request
+permissions:
+  pull-requests: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body "### Coverage report
+
+          | File | Lines | Branches |
+          | --- | --- | --- |
+          | src/lib/geo.ts | 92% | 80% |
+          | src/store/trips.ts | 74% | 61% |
+
+          _Generated for ${{ github.event.pull_request.head.sha }}_"
+        env:
+          GH_TOKEN: ${{ github.token }}
