@@ -12,7 +12,7 @@ describe('distance', () => {
 })
 
 describe('formatKm', () => {
-  it('keeps one decimal', () => {
-    expect(formatKm(16.24)).toBe('16.2 km')
+  it('rounds to whole kilometres', () => {
+    expect(formatKm(16.24)).toBe('16 km')
   })
 })
